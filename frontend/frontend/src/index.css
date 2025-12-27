@@ -1,0 +1,184 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Design System Variables */
+  --node-bg: #ffffff;
+  --node-border: #e2e8f0;
+  --node-border-selected: #6366f1;
+  --node-header-bg: #f8fafc;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --primary-color: #6366f1;
+  --handle-bg: #ffffff;
+  --handle-border: #6366f1;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Node Styling */
+.node-card {
+  width: 240px;
+  background: var(--node-bg);
+  border: 1px solid var(--node-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  transition: all 0.2s ease;
+  /* overflow: hidden; removed to ensure handles are visible */
+}
+
+.node-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.node-header {
+  padding: 12px 16px;
+  background: var(--node-header-bg);
+  border-bottom: 1px solid var(--node-border);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.node-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* Form Elements inside Nodes */
+.node-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.node-content input,
+.node-content select,
+.node-content textarea {
+  padding: 6px 8px;
+  border: 1px solid var(--node-border);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.node-content input:focus,
+.node-content select:focus,
+.node-content textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+/* Handle Styling Override */
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--primary-color);
+  background: var(--handle-bg);
+}
+
+.react-flow__handle:hover {
+  background: var(--primary-color);
+}
+
+/* Submit Button & Modal Styling */
+.submit-button {
+  cursor: pointer;
+  min-width: 80px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background-color: #1C2536;
+  color: #fff;
+  border: none;
+  font-weight: 500;
+  padding: 0 20px;
+  transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+  background-color: #2c3e50;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  width: 300px;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.modal-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.modal-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  width: 100%;
+  padding: 10px;
+  margin-top: 20px;
+  background-color: #1C2536;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.modal-close:hover {
+  background-color: #2c3e50;
+}
