@@ -1,0 +1,180 @@
+# VectorShift – Frontend Technical Assessment
+
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
+
+This project implements a node-based pipeline editor using React and React Flow, with a FastAPI backend for pipeline validation. The solution focuses on scalable node abstraction, dynamic UI behavior, clean styling, and end-to-end frontend–backend integration. It's designed to mimic real-world no-code editor behavior, emphasizing extensibility and maintainability.
+
+## Table of Contents
+
+- [🚀 Features](#-features)
+- [🛠 Tech Stack](#-tech-stack)
+- [📋 Prerequisites](#-prerequisites)
+- [⚙️ Installation](#️-installation)
+- [▶️ Running the Project](#️-running-the-project)
+- [📖 Usage](#-usage)
+- [🔗 API Endpoints](#-api-endpoints)
+- [🧪 Testing](#-testing)
+- [🎥 Demo](#-demo)
+- [📌 Notes](#-notes)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [👤 Author](#-author)
+
+## 🚀 Features
+
+### Reusable Node Abstraction
+- **Shared BaseNode Component**: Provides a consistent layout and structure for all nodes, ensuring easy extensibility.
+- **Refactored Existing Nodes**: Improved existing node implementations for better performance and usability.
+- **5 New Sample Nodes**: Added additional node types to demonstrate versatility and scalability.
+
+### Unified Styling
+- **Clean and Consistent UI**: Applied uniform styling across all nodes, controls, and interfaces for enhanced visual clarity.
+- **Improved Usability**: Intuitive design that reduces cognitive load and improves user experience.
+
+### Dynamic Text Node
+- **Auto-Resizing**: Text nodes automatically adjust their size based on input content length.
+- **Variable Detection**: Supports dynamic variable syntax using `{{variable}}` for flexible data handling.
+- **Dynamic Handles**: Input handles are created or removed dynamically based on detected variables.
+
+### Backend Integration
+- **Pipeline Submission**: Frontend sends the complete pipeline (nodes and edges) to the FastAPI backend for processing.
+- **DAG Validation**: Backend analyzes the pipeline to determine:
+  - Number of nodes
+  - Number of edges
+  - Whether the pipeline forms a valid Directed Acyclic Graph (DAG)
+- **User-Friendly Results**: Validation results are displayed in clear, actionable alerts.
+
+## 🛠 Tech Stack
+
+### Frontend
+- **React**: Component-based UI library for building interactive interfaces.
+- **React Flow**: Library for creating node-based editors and flow diagrams.
+- **JavaScript**: Primary programming language for frontend logic.
+- **CSS / Styling Utilities**: Custom styles and utility classes for responsive design.
+
+### Backend
+- **Python**: High-level programming language for backend development.
+- **FastAPI**: Modern, fast web framework for building APIs with automatic OpenAPI documentation.
+
+## 📋 Prerequisites
+
+Before running this project, ensure you have the following installed:
+
+- **Node.js** (version 18 or higher): [Download here](https://nodejs.org/)
+- **npm** (comes with Node.js)
+- **Python** (version 3.8 or higher): [Download here](https://www.python.org/)
+- **pip** (Python package installer, comes with Python)
+
+## ⚙️ Installation
+
+1. **Clone the Repository**:
+   ```bash
+   git clone https://github.com/your-username/vector-shift-assessment.git
+   cd vector-shift-assessment
+   ```
+
+2. **Frontend Setup**:
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+3. **Backend Setup**:
+   ```bash
+   cd ../backend
+   pip install -r requirements.txt
+   ```
+
+## ▶️ Running the Project
+
+### Frontend
+```bash
+cd frontend
+npm start
+```
+This will start the React development server, typically accessible at `http://localhost:3000`.
+
+### Backend
+```bash
+cd backend
+uvicorn main:app --reload
+```
+This will start the FastAPI server with auto-reload, typically accessible at `http://localhost:8000`.
+
+## 📖 Usage
+
+1. Open the frontend application in your browser.
+2. Use the node-based editor to create pipelines by dragging and connecting nodes.
+3. Configure node properties, including dynamic text nodes with variable syntax.
+4. Submit the pipeline to the backend for validation.
+5. Review the results in the displayed alert, including node/edge counts and DAG status.
+
+## 🔗 API Endpoints
+
+The backend provides the following API endpoints:
+
+- **POST /validate-pipeline**: Validates the submitted pipeline.
+  - **Request Body**: JSON object containing nodes and edges.
+  - **Response**: JSON with validation results (node count, edge count, is_dag).
+
+For detailed API documentation, visit `http://localhost:8000/docs` when the backend is running (FastAPI auto-generates OpenAPI docs).
+
+## 🧪 Testing
+
+### DAG Validation Testing
+
+1. **Linear Pipeline**:
+   - Create a sequence of nodes (e.g., A → B → C).
+   - Submit the pipeline.
+   - Expected: `is_dag = true`, correct node and edge counts.
+
+2. **Cyclic Pipeline**:
+   - Create a cycle (e.g., A → B → A).
+   - Submit the pipeline.
+   - Expected: `is_dag = false`, with appropriate error indication.
+
+3. **Edge Count Verification**:
+   - Add multiple connections between nodes.
+   - Verify that the edge count increases accordingly.
+
+### Additional Testing
+- Test node creation, deletion, and property editing.
+- Verify dynamic text node resizing and handle generation.
+- Ensure responsive design on different screen sizes.
+
+## 🎥 Demo
+
+A short screen recording demonstrates:
+- Node abstraction and extensibility
+- Text node resizing and variable-based handles
+- Backend submission and DAG validation results
+
+*[Add link to screen recording or embed video here]*
+
+## 📌 Notes
+
+- The project emphasizes scalability, clarity, and real-world no-code editor behavior.
+- Code is structured for easy extension and maintenance.
+- Focus on modular components and clean architecture.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository.
+2. Create a feature branch: `git checkout -b feature/your-feature-name`.
+3. Commit your changes: `git commit -m 'Add some feature'`.
+4. Push to the branch: `git push origin feature/your-feature-name`.
+5. Open a pull request.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+**Ritik Kumar**  
+Assessment for: VectorShift Frontend Role  
+[LinkedIn](https://linkedin.com/in/your-profile) | [GitHub](https://github.com/your-username)
